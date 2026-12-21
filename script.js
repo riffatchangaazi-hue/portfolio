@@ -49,10 +49,10 @@ function renderProjects() {
               <i class="fa-regular fa-folder-open"></i>
             </div>
             <div class="project-links">
-              <a href="${project.repoLink}" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" title="Source Code">
+              <a href="${project.repoLink}" rel="noopener noreferrer" aria-label="GitHub Repository" title="Source Code">
                 <i class="fa-brands fa-github"></i>
               </a>
-              <a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" aria-label="Live Demo" title="Live Demo">
+              <a href="${project.liveLink}" rel="noopener noreferrer" aria-label="Live Demo" title="Live Demo">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
             </div>
