@@ -26,7 +26,7 @@ const projects = [
   title: "ShopEase",
   description: "A stylish and responsive e-commerce website designed to provide a seamless online shopping experience, featuring an organized product display, modern interface, interactive elements, and easy navigation for browsing and exploring products.",
   techStack: ["HTML5", "CSS3", "Vanilla JS", "PHP/MySQL"],
-  liveLink: "",
+  liveLink: "https://rrh.rf.gd/",
   repoLink: ""
 }
   
