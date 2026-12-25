@@ -1,23 +1,20 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta name="viewport" content="width=device-width, initial scale =1.0">
-    <title>AURA LASH</title>
 <style>
 
-/*body*/
 body {
     margin: 0;
     background: #BFA3D1;
     text-align: center;
     font-family: Arial;
 }
-/*Navbar*/
+
 .navbar {
     background-color: #4B2142;
     padding: 10px 0;
     width: 100%;
-
+   
 }
 
 .navbar ul {
@@ -25,19 +22,18 @@ body {
     padding: 0;
     margin: 0;
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
 }
 
-.navbar a{
+.navbar li {
     padding: 12px 18px;
-    font-size: 20px;
+    font-size: 15px;
     margin: 0 10px;
     color: #FFFFFF;
-    text-decoration: none;
     cursor: pointer;
 }
 
-.navbar a:hover {
+.navbar li:hover {
     background-color: #E8DDF5;
     color: #4B2142;
 }
@@ -59,16 +55,11 @@ h2 {
     font-size: 20px;
     color: #BFA3D1;
 }
- .hero h3{
-      color:#E8DDF5;
-      font-size: 22px;
-      margin: 10px 0;
- }
 
-.hero p{
+p {
     font-size: 18px;
     color: #FFFFFF;
-    line-height: 1.6;
+    line-height: 1.4;
 }
 
 
@@ -89,7 +80,7 @@ button:hover {
 }
 
 
-/* Lash services*/
+/* Pictures side by side */
 .services-container {
     display: flex;
     justify-content: center;
@@ -121,9 +112,7 @@ button:hover {
     font-size: 15px;
     color: #4B2142;
 }
-.services h4 {
-    color: #4B2142;
-}
+
 
 /* Lash Care List */
 .lash-list {
@@ -137,14 +126,6 @@ button:hover {
 .lash-list h2 {
     color: #4B2142;
 }
-.lash-list p {
-    display: block;
-    list-style:disc;
-    text-align: left;
-    font-size: 15px;
-    line-height: 1.8;
-    padding-left: 26px;
-}
 
 .lash-list ul {
     display: block;
@@ -152,7 +133,7 @@ button:hover {
     text-align: left;
     font-size: 15px;
     line-height: 1.8;
-    padding-left: 26px;
+    padding-left: 25px;
 }
 
 .lash-list li {
@@ -160,76 +141,113 @@ button:hover {
 }
 
 
+/* Table */
+.table {
+    padding: 20px;
+    border-radius:50px;
+   
+}
+
+.table h2 {
+    color: #4B2142;
+    border-radius:50px;
+}
+
+table {
+    width: 70%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+}
+
+th, td {
+    border: 2px solid #BFA3D1;
+    padding: 12px;
+    
+}
+
+th {
+    background-color: #4B2142;
+    color: #FFFFFF;
+    
+}
+
+td {
+    color: #4B2142;
+   
+}
 
 
+/* Price section */
+.Price-section {
+    background-color: #FFFFFF;
+    color: #4B2142;
+    width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(75, 33, 66, 0.3);
+}
 
+.Price-section h2 {
+    color: #4B2142;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.Price-section p {
+    color: #4B2142;
+    background-color: #E8DDF5;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    font-size: 17px;
+}
 
 
 /* Contact section */
 .contact {
     background-color: #BFA3D1;
-    padding: 50px 20px;
+    padding: 40px 20px;
     color: #4B2142;
 }
 
 .contact h2 {
     color: #4B2142;
-    font-size:30px;
-}
-.contact h3 {
-        color:#4B2142;
-        font-size:22px;
-        margin-top:30px;
 }
 
 .contact p {
     color: #4B2142;
-    font-size: 30px;
-    line-height: 1.6;
+    font-size: 17px;
 }
-.contact a {
-    color:#4B2142;
-}
-
-.contact button:hover {
-    background-color:#E8DDF5;
-    color:#4B2142;
-    transform: scale(1.05);
-}
-
-
-
-
-
 
 </style>
 </head>
 
 <body>
 
-<!-- Navbar-->
+
+<div>
 <nav class="navbar">
     <ul>
         <a href="About.html">About</a>
-        <a href="service.html">Service</a>
-        <a href="lashcare.html">LashCare</a>
-          <a href="contact.html">Contact</a>
+        <a href="service.html">service</a>
+        <a href="contact.html"></a>
     </ul>
 </nav>
 </div>
+
 
 <!-- Hero Section -->
 <div class="hero">
 
     <h1>I'm Riffat Changazi</h1>
 
-    <h3>Founder of AURA LASH</h3>
-
     <h2>Lash Extension Specialist</h2>
 
     <p>
         I create beautiful and natural-looking lash extensions
-        to give every client a confident and elegant look.<br> My goal is to make every lash set look clean,comfortable,and natural. I carefully choose the right lashes <br>to suit the clients eyes and preferences. I focus on detail and quality to give a beautiful <br>and long-lasting result. For me, every lash set is a chance to make someone feel confident and special.
+        to give every client a confident and elegant look.
     </p>
 
     <button>Book an Appointment</button>
@@ -252,7 +270,6 @@ button:hover {
             Gives a natural, clean and elegant look.
             One extension is applied to one natural lash (1:1 technique).
         </p>
-        <h4>Price: 5000</h4>
 
     </div>
 
@@ -269,7 +286,6 @@ button:hover {
             Enhances the eyes without looking too dramatic.
             Usually one extension is applied per natural lash.
         </p>
-        <h4>Price: 4800</h4>
 
     </div>
 
@@ -286,27 +302,11 @@ button:hover {
             A mix of 1:1 lashes and lightweight volume fans
             creates a fuller but still soft look.
         </p>
-        <h4>Price: 7000</h4>
 
-    </div>
-<!--Lashes designed For You -->
-<div class="lash-list">
-
-    <h2>Lashes Designed For You</h2>
-      <p class="Custom-text"
-         Instead of choosing from classic,Natural,Hybrid, clients can get a lash style designed specifically for them.</p>
-</p>
-
-    <ul>
-        <li>Eye Shape: almond,round,hooded,downturned.</li>
-        <li>Natural lash: assess lenth,density and strength.</li>
-        <li>Lifestyle: everyday,low-maintenance,glam,events.</li>
-        <li>Personality: soft,elegant,bold,mysterious,cute,dramatic.</li>
-        <li>Custom map: you create the lash map specifically for them</li>
-    </ul>
     </div>
 
 </div>
+
 
 <!-- Lash Care List -->
 <div class="lash-list">
@@ -319,30 +319,69 @@ button:hover {
         <li>Use oil-free products around the eyes.</li>
         <li>Brush your lashes gently.</li>
         <li>Get regular lash refills.</li>
-        <li>Avoid too much steam and heat around your eyes.</li>
-        <li>Avoid waterproof mascara on lash extension.</li>
-        <li>Let your lash artist know if you feel any irritation.</li>
     </ul>
+
 </div>
 
+
+<!-- Lash Service Table -->
+<div class="table">
+
+    <h2>Lash Extension Service</h2>
+
+    <table>
+
+        <tr>
+            <th>Lash Type</th>
+            <th>Technique</th>
+            <th>Look</th>
+        </tr>
+
+        <tr>
+            <td>Classic</td>
+            <td>1:3 Technique</td>
+            <td>Natural</td>
+        </tr>
+
+        <tr>
+            <td>Natural</td>
+            <td>1:1 Technique</td>
+            <td>Soft</td>
+        </tr>
+
+        <tr>
+            <td>Hybrid</td>
+            <td>Mix of Classic and Volume</td>
+            <td>Fuller</td>
+        </tr>
+
+    </table>
+
+</div>
+
+
+<!-- Lash Prices -->
+<div class="Price-section">
+    <h2>Lash Extension Prices</h2>
+
+    <p>Classic Lash Extension - Rs. 5000</p>
+    <p>Natural Lash Extension - Rs. 4000</p>
+    <p>Hybrid Lash Extension - Rs. 6500</p>
+
+</div>
 
 
 <!-- Contact Section -->
 <div class="contact">
 
     <h2>Contact Me</h2>
-    <p class="abc"> Ready to get beautiful lashes?<br> I would love to help you choose the perfect lash style for your look.</p>
 
     <p>📞Phone: <a href="tel:03412841778" >03412841778</a></p>
     <p>📧Email: <a href="mailto:rifatchngzi@gmail.com">rifatchngzi@gmail.com</a></p>
     <p> 📍Location: Syedabad, Alamdar Road, QTA</p>
-    <p>⏱ <br> Working hours:<br> Monday - saturday 10 AM - 7:00 PM</p>
-    <h3>Book Your Appointment</h3>
-    <p>For bookings and questions, feel free to contact me. I will be happy to assist you.</p>
-    <button>Book Now</button>
-    <p> your lashes, your style, your confidence</p>
 
 </div>
+
 
 </body>
 </html>
