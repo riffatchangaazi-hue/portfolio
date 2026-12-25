@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flip Cards by Rifat Changazi</title>
+<meta name="description" content="Flip card study website by Rifat Changazi covering AI, HTML, CSS and JavaScript.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#fff4f6; --ink:#2a0d14; --muted:#7a525a;
+  --burg:#6d1022; --burg-deep:#4a0a17; --pink:#f7d4db; --pink-deep:#eaa9b6;
+  --serif:"Fraunces",Georgia,serif; --sans:"Nunito",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1c0a0f; --ink:#f7e3e7; --muted:#c9a0a8; --burg:#8a1a30;}
+}
+:root[data-theme="dark"]{--bg:#1c0a0f; --ink:#f7e3e7; --muted:#c9a0a8; --burg:#8a1a30;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh}
+header{background:var(--burg-deep);color:#fbe9ed;text-align:center;padding:52px 20px 44px;border-bottom:6px solid var(--pink-deep)}
+header h1{font-family:var(--serif);font-weight:800;font-size:clamp(2rem,6vw,3.4rem);margin:0 0 10px}
+header p{margin:0 auto;max-width:520px;color:var(--pink);font-size:1.05rem;line-height:1.5}
+header .by{margin-top:14px;font-weight:700;color:#fff}
+main{max-width:680px;margin:0 auto;padding:34px 20px 56px;text-align:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.tabs button{font:700 .95rem var(--sans);padding:9px 18px;border-radius:999px;border:2px solid var(--burg);background:transparent;color:var(--burg);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--burg);color:#fff}
+.bar{height:6px;border-radius:6px;background:var(--pink);margin:0 auto 24px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--burg);transition:width .3s}
+.scene{perspective:1200px;height:380px;margin:0 auto 22px}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1);border:0;background:none;padding:0;display:block;font:inherit;cursor:pointer}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;box-shadow:0 12px 32px rgba(74,10,23,.25)}
+.front{background:var(--burg);color:#fff4f6;border:3px solid var(--pink-deep)}
+.back{background:var(--pink);color:var(--burg-deep);transform:rotateY(180deg);border:3px solid var(--burg)}
+.face h2{font-family:var(--serif);font-size:clamp(1.15rem,3.6vw,1.6rem);margin:0;line-height:1.35}
+.face small{margin-top:18px;font-size:.85rem;opacity:.8}
+.back p{margin:0;font-size:clamp(.95rem,2.8vw,1.12rem);line-height:1.6;font-weight:600;overflow-y:auto;max-height:100%;text-align:left}
+.face{padding-top:44px}
+.topic{position:absolute;top:16px;left:20px;font-size:.8rem;font-weight:700;opacity:.8}
+.nav{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.nav button{font:700 1rem var(--sans);padding:10px 22px;border-radius:12px;border:2px solid var(--burg);background:var(--burg);color:#fff;cursor:pointer}
+.nav button.alt{background:transparent;color:var(--burg)}
+.nav button:disabled{opacity:.35;cursor:not-allowed}
+.count{min-width:80px;color:var(--muted);font-weight:700}
+:root[data-theme="dark"] .tabs button,:root[data-theme="dark"] .nav button.alt{color:var(--pink);border-color:var(--pink-deep)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button,:root:not([data-theme="light"]) .nav button.alt{color:var(--pink);border-color:var(--pink-deep)}}
+button:focus-visible{outline:3px solid var(--pink-deep);outline-offset:3px}
+footer{text-align:center;padding:26px 20px 40px;color:var(--muted);font-size:.95rem;border-top:1px solid var(--pink-deep)}
+footer strong{font-family:var(--serif);color:var(--burg)}
+:root[data-theme="dark"] footer strong{color:var(--pink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) footer strong{color:var(--pink)}}
+@media (prefers-reduced-motion:reduce){.card,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="tabs" id="tabs" role="group" aria-label="Choose a deck"></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="scene"><button class="card" id="card" aria-label="Flip card"></button></div>
+  <div class="nav">
+    <button id="prev">Previous</button>
+    <span class="count" id="count"></span>
+    <button id="next">Next</button>
+    <button id="shuffle" class="alt">Shuffle</button>
+  </div>
+</main>
+<footer>&copy; 2026 <strong>Rifat Changazi</strong>. Artificial Intelligence portfolio project.</footer>
+<script>
+const decks={
+"AI":[
+["What is Artificial Intelligence?","AI is the field of computer science that builds systems able to perform tasks that normally need human intelligence, such as understanding language, recognizing images, making decisions and learning from experience."],
+["What is the difference between AI, Machine Learning and Deep Learning?","AI is the broad goal of making machines intelligent. Machine Learning is a part of AI where systems learn patterns from data instead of following fixed rules. Deep Learning is a part of ML that uses neural networks with many layers."],
+["What is supervised learning?","The model is trained on examples that already have the correct answer (labels), such as emails marked spam or not spam. It learns the link between input and label, then predicts labels for new data."],
+["What is unsupervised learning?","The model receives data without labels and must find structure by itself, for example grouping customers with similar behavior (clustering) or reducing the number of features (dimensionality reduction)."],
+["What is overfitting?","Overfitting happens when a model learns the training data too closely, including its noise. It scores very well on training data but poorly on new data, so it fails to generalize."],
+["Name ways to reduce overfitting.","Use more training data, simplify the model, add regularization (L1 or L2), use dropout in neural networks, apply data augmentation, and stop training early when validation error starts to rise."],
+["What is a neural network?","A model built from layers of connected nodes called neurons. Each connection has a weight, and the network learns by adjusting these weights so its outputs get closer to the correct answers."],
+["What is gradient descent?","An optimization algorithm that calculates how the loss changes with each weight (the gradient) and moves the weights a small step in the direction that lowers the loss. The step size is the learning rate."],
+["What is the purpose of an activation function?","It adds non-linearity after each layer. Without it, many stacked layers would behave like one linear function and could not learn complex patterns. Common examples are ReLU, sigmoid and softmax."],
+["What is a Transformer?","A neural network architecture introduced in 2017 that uses self-attention, so every word in a sequence can look at every other word. It processes tokens in parallel and is the base of models like GPT and BERT."],
+["What is a Large Language Model (LLM)?","A very large neural network, usually a Transformer, trained on huge amounts of text to predict the next token. This lets it write, summarize, translate and answer questions in natural language."],
+["What is prompt engineering?","Writing clear instructions, context, examples and output format so a model gives better results. Common techniques are few-shot examples, asking for step-by-step reasoning and assigning a role."],
+["What is RAG?","Retrieval-Augmented Generation first searches a knowledge base for documents related to the question and adds them to the prompt. The model then answers using that information, which gives more accurate, up-to-date answers and fewer hallucinations."],
+["What do precision and recall measure?","Precision is true positives divided by all predicted positives: how many of the model's alerts were correct. Recall is true positives divided by all actual positives: how many real cases were found. The F1 score balances both."],
+["Why do we split data into train, validation and test sets?","The training set teaches the model, the validation set is used to tune hyperparameters and compare models, and the test set stays untouched until the end to give an honest estimate of real-world performance."],
+["What is reinforcement learning?","An agent interacts with an environment, takes actions and receives rewards or penalties. Over time it learns a policy that maximizes total reward, as in game-playing agents and robotics."],
+["What is a confusion matrix?","A table that compares predictions with true labels, showing true positives, true negatives, false positives and false negatives. Metrics such as accuracy, precision and recall are calculated from it."],
+["What is a hyperparameter?","A setting chosen by you before training instead of being learned from data, such as the learning rate, batch size, number of layers or dropout rate. It is tuned using validation results."],
+["What is transfer learning?","Starting from a model already trained on a large dataset and fine-tuning it for your own, smaller task. It saves time, data and computing power, and is common with pretrained vision and language models."],
+["What is an embedding?","A list of numbers (a vector) that represents text, an image or other data. Items with similar meaning end up close together in vector space, which makes semantic search and recommendations possible."]
+],
+"HTML":[
+["What does HTML stand for?","HyperText Markup Language. It is the standard language that defines the structure and content of web pages using elements (tags), which browsers read and display."],
+["What is the purpose of the <!DOCTYPE html> declaration?","It tells the browser to render the page in standards mode using HTML5 rules. Without it, browsers may fall back to quirks mode and display the page inconsistently."],
+["What is a semantic element? Give examples.","An element whose name describes its meaning, such as <header>, <nav>, <main>, <article> and <footer>. They improve accessibility and SEO and make code easier to read than generic <div> tags."],
+["What is the difference between <div> and <span>?","<div> is a block-level container that starts on a new line and takes the full width. <span> is inline and only as wide as its content. Neither has meaning on its own; both are used for grouping and styling."],
+["What does the alt attribute on <img> do?","It gives a text description of the image. Screen readers read it to people who cannot see the image, it shows if the image fails to load, and it helps search engines understand the image."],
+["What is the difference between <ol> and <ul>?","<ol> creates an ordered list where the sequence matters, shown with numbers. <ul> creates an unordered list shown with bullets. Both contain <li> items."],
+["What does the viewport meta tag do?","It sets the page width to the device width and the initial zoom to 1. Without it, mobile browsers show a zoomed-out desktop layout and responsive CSS does not behave as expected."],
+["Which attribute makes a form field required?","The required attribute. The browser blocks form submission until the field is filled in and shows a message. You still need server-side validation for security."],
+["What is the role of the <label> element?","It describes a form control and is linked to it with for and id. Clicking the label focuses the input, which gives a bigger click target, and screen readers announce the label with the field."],
+["What is the difference between id and class?","An id must be unique in the page and identifies one element. A class can be used on many elements, and one element can have several classes. In CSS an id is selected with #name and a class with .name."],
+["What is ARIA used for?","Accessible Rich Internet Applications attributes, such as role and aria-label, give assistive technologies extra information when native HTML cannot express it. The first rule is to use a native element when one exists."],
+["How do you open a link in a new tab safely?","Use target=_blank together with rel=noopener noreferrer. This stops the new page from accessing your page through window.opener, which prevents a security risk called reverse tabnabbing."],
+["What is the difference between <section> and <article>?","<section> groups related content under a heading and is a thematic part of a page. <article> is complete, independent content that could be shared on its own, like a blog post or news story."],
+["What does the defer attribute do on a script tag?","The script is downloaded while the HTML is being parsed and runs only after parsing finishes, in order. It avoids blocking page rendering, unlike a normal script placed in the head."],
+["What is the difference between GET and POST in a form?","GET adds the data to the URL, so it can be bookmarked but is visible and size-limited; it suits searching. POST sends data in the request body and suits logins, uploads and anything that changes data."],
+["What does the meta charset UTF-8 tag do?","It tells the browser which character encoding the page uses. UTF-8 supports almost every language and symbol, so without it text can appear as broken characters."],
+["What is the difference between <head> and <body>?","<head> holds information about the page that is not shown directly: the title, meta tags and links to CSS and scripts. <body> holds everything users see: text, images, links and forms."],
+["What is the difference between <strong> and <b>?","Both look bold by default, but <strong> means the text is important and screen readers may stress it. <b> is only a visual style with no added meaning."],
+["What does the <picture> element do?","It lets you offer several <source> options so the browser picks the best image for the screen size or format (such as WebP), with a normal <img> as fallback. It improves performance and art direction."],
+["What are data-* attributes?","Custom attributes such as data-user-id that store extra information on an element. JavaScript reads them through element.dataset, and CSS can select them, so you do not need to invent invalid attributes."]
+],
+"CSS":[
+["What does CSS stand for?","Cascading Style Sheets. It controls how HTML looks: colors, fonts, spacing and layout. Cascading means that when rules conflict, their order, specificity and source decide which one wins."],
+["Describe the CSS box model.","Every element is a box made of content, then padding, then border, then margin. By default width and height apply to the content only, so padding and border make the box larger."],
+["What does box-sizing: border-box do?","Width and height include the padding and border. A box set to 300px wide stays 300px even with padding, which makes layouts much easier to calculate."],
+["What is the difference between Flexbox and Grid?","Flexbox arranges items along one axis, a row or a column, and is great for navbars and components. Grid controls rows and columns at the same time, which suits full-page layouts and galleries."],
+["What does position: absolute do?","The element is removed from normal flow and placed with top, right, bottom and left relative to its nearest positioned ancestor, or the page if there is none. Other elements ignore the space it would take."],
+["What is specificity?","The scoring system that decides which rule wins when several target the same element. Inline styles beat ids, ids beat classes, and classes beat element selectors. If the score is equal, the later rule wins."],
+["What are CSS custom properties?","Variables defined like --main-color: #6d1022; and used with var(--main-color). You can change a value in one place, override it in media queries, and update it with JavaScript."],
+["What is a media query used for?","The @media rule applies styles only when a condition is true, such as @media (max-width: 600px). It is the base of responsive design and can also detect dark mode and reduced motion."],
+["What is the difference between em and rem?","em is relative to the font size of the parent element, so it can compound when nested. rem is relative to the root html font size, which makes sizing predictable and consistent."],
+["What does z-index control?","Which overlapping element appears on top; higher values are in front. It works on positioned elements (and flex or grid items) and is limited by stacking contexts."],
+["What is a pseudo-class? Give an example.","A keyword added to a selector to target a special state or position, such as :hover, :focus-visible, :first-child or :nth-child(2). It styles elements without needing extra classes."],
+["What does transform: rotateY(180deg) do?","It rotates the element around its vertical axis. Combined with perspective, transform-style: preserve-3d and backface-visibility: hidden, it creates the 3D flip effect used in this card."],
+["What is the difference between display: none and visibility: hidden?","display: none removes the element completely, so it takes no space and is skipped by screen readers. visibility: hidden hides it visually but keeps its space in the layout."],
+["What is the difference between margin and padding?","Padding is the space between the content and the border, inside the element, and shows the background. Margin is the space outside the border that separates the element from its neighbors."],
+["What does overflow: hidden do?","It clips any content that goes outside the element's box, so it is not visible and no scrollbars appear. It is often used to crop images and hide overflowing text."],
+["What is a CSS transition?","It animates the change of a property between two states over a set time, for example transition: background 0.3s ease. It runs whenever the property changes, such as on hover."],
+["What does @keyframes define?","The stages of an animation, written with percentages or from and to. An element uses it through the animation property with a name, duration and options, which allows multi-step animations."],
+["What does position: sticky do?","The element acts as relative until scrolling reaches a threshold such as top: 0, then it sticks in place while its parent is still visible. It is used for headers and side menus."],
+["What does the :root selector target?","The top-level html element, with higher specificity than html. It is the standard place to declare global custom properties such as colors and fonts."],
+["What does the clamp() function do?","clamp(min, preferred, max) returns a value that stays between a minimum and a maximum, for example font-size: clamp(1rem, 4vw, 2rem). It gives fluid sizing without media queries."]
+],
+"JavaScript":[
+["What is the difference between let, const and var?","var is function-scoped and hoisted as undefined. let and const are block-scoped. const cannot be reassigned, although the contents of an object can change. Prefer const, then let, and avoid var."],
+["What is a closure?","A function that remembers the variables of the scope where it was created, even after the outer function has finished. Closures are used for private data, counters and callbacks."],
+["What does === check that == does not?","=== is strict equality and compares both value and type. == converts types first, so 0 == '0' is true. Using === avoids surprising results."],
+["What is a Promise?","An object that represents a value that is not available yet. It starts pending, then is fulfilled with a result or rejected with an error. You handle it with .then(), .catch() or await."],
+["What does async/await do?","async marks a function that returns a Promise, and await pauses inside it until a Promise settles. It makes asynchronous code read like synchronous code and works with try/catch for errors."],
+["What is the event loop?","JavaScript runs on one thread. The event loop watches the call stack and, when it is empty, moves waiting callbacks into it (promise callbacks first, then tasks like timers), so async work does not block the page."],
+["What does Array.map() return?","A new array with the result of calling a function on every element. The new array has the same length, and the original array is not changed."],
+["What is the difference between map and forEach?","map returns a new array and is used to transform data. forEach returns undefined and is used for side effects like logging. map can be chained, forEach cannot."],
+["What is event delegation?","Attaching one listener to a parent element and using event.target to find which child was clicked, relying on event bubbling. It saves memory and also works for elements added later."],
+["What does the spread operator (...) do?","It expands an array or object into individual items or properties, as in [...a, ...b] or {...obj, x: 1}. It is used to copy, merge and pass arguments, and it makes shallow copies."],
+["What does JSON.parse() do?","It converts a JSON string into a JavaScript object or array. It throws an error if the JSON is invalid, so wrap it in try/catch. JSON.stringify() does the opposite."],
+["What is the value of this inside an arrow function?","Arrow functions have no own this; they use the this of the surrounding scope. That is handy in callbacks, but arrow functions are not suitable as object methods that need their own this."],
+["What is hoisting?","JavaScript moves declarations to the top of their scope before running the code. Function declarations are fully hoisted and var is hoisted as undefined. let and const cannot be used before their declaration (the temporal dead zone)."],
+["What is the difference between null and undefined?","undefined means a variable exists but has no value assigned. null is a value you assign to mean intentionally empty. typeof null returns 'object', which is a known quirk of the language."],
+["What is destructuring?","A syntax that unpacks values from arrays or properties from objects into variables, such as const [a, b] = arr and const {name, age} = user. It supports defaults and renaming and shortens code."],
+["What does Array.filter() do?","It returns a new array containing only the elements for which the callback returns true, for example numbers.filter(n => n > 10). The original array stays unchanged."],
+["What does Array.reduce() do?","It goes through the array and combines the elements into a single value using an accumulator, for example arr.reduce((sum, n) => sum + n, 0). The result can be a number, object or array."],
+["What is the DOM?","The Document Object Model is the browser's tree representation of an HTML page. JavaScript uses it to select elements, change content and styles, and react to events."],
+["What does fetch() return?","fetch(url) sends an HTTP request and returns a Promise that resolves to a Response object. Call response.json() to read the data. It only rejects on network errors, so check response.ok for HTTP errors."],
+["What is localStorage?","Browser storage for key-value strings, about 5 MB per origin, that stays after the browser is closed. Use JSON.stringify to store objects, and never store sensitive data in it."]
+]
+};
+const names=["AI","HTML","CSS","JavaScript"];
+let cur=names[0],list=decks[cur].slice(),i=0;
+const $=id=>document.getElementById(id),card=$("card");
+function show(){
+  const [q,a]=list[i];
+  card.classList.remove("flipped");
+  card.innerHTML='<div class="face front"><span class="topic"></span><h2></h2><small>Tap to flip</small></div><div class="face back"><span class="topic"></span><p></p></div>';
+  card.querySelectorAll(".topic").forEach(t=>t.textContent=cur);
+  card.querySelector(".front h2").textContent=q;
+  card.querySelector(".back p").textContent=a;
+  $("count").textContent=(i+1)+" / "+list.length;
+  $("fill").style.width=((i+1)/list.length*100)+"%";
+  $("prev").disabled=i===0; $("next").disabled=i===list.length-1;
+}
+function tabs(){
+  $("tabs").innerHTML="";
+  names.forEach(n=>{
+    const b=document.createElement("button");
+    b.textContent=n+" ("+decks[n].length+")"; b.setAttribute("aria-pressed",n===cur);
+    b.onclick=()=>{cur=n;list=decks[n].slice();i=0;tabs();show();};
+    $("tabs").appendChild(b);
+  });
+}
+card.onclick=()=>card.classList.toggle("flipped");
+$("prev").onclick=()=>{if(i>0){i--;show();}};
+$("next").onclick=()=>{if(i<list.length-1){i++;show();}};
+$("shuffle").onclick=()=>{
+  for(let k=list.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]];}
+  i=0;show();
+};
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft")$("prev").click();
+  if(e.key==="ArrowRight")$("next").click();
+});
+tabs();show();
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ const projects = [
     title: "Lash Extension",
     description: "A stylish and responsive lash extension website designed to showcase beauty services with an elegant layout, attractive visuals, and a user-friendly browsing experience.",
     techStack: ["HTML5", "CSS3", "JavaScript", "AI Workflows"],
-    liveLink: "",
+    liveLink: "Lash_extension.html",
     repoLink: ""
   },
   {
@@ -19,7 +19,7 @@ const projects = [
     description:
       "An interactive flip card project featuring smooth hover animations that reveal hidden content, combining creative design with CSS transitions and interactive web elements..",
     techStack: ["C++", "OOP", "File Handling", "Algorithms"],
-    liveLink: "",
+    liveLink: "Flip.html",
     repoLink: ""
   },
     {
