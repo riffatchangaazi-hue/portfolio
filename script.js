@@ -8,8 +8,8 @@
    ========================================================================== */
 const projects = [
   {
-    title: "Explore the world",
-    description: "A beautiful abnd interactive travel website designed to explore amazing destinations around the world, featuring stunning visuals, travel packages, and a user-freindly layout to inspire unforgettable journeys.",
+    title: "Explore the world.",
+    description: "A beautiful and interactive travel website designed to explore amazing destinations around the world, featuring stunning visuals, travel packages, and a user-freindly layout to inspire unforgettable journeys.",
     techStack: ["HTML5", "CSS3", "JavaScript", "AI Workflows"],
     liveLink: "https://riffatchangaazi-hue.github.io/portfolio/explore-the-world",
     repoLink: ""
