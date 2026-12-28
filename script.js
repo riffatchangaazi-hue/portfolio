@@ -9,9 +9,9 @@
 const projects = [
   {
     title: "Lash Extension",
-    description: "A stylish and responsive lash extension website designed to showcase beauty services with an elegant layout, attractive visuals, and a user-friendly browsing experience.",
+    description: "A beautiful abnd interactive travel website designed to explore amazing destinations around the world, featuring stunning visuals, travel packages, and a user-freindly layout to inspire unforgettable journeys.",
     techStack: ["HTML5", "CSS3", "JavaScript", "AI Workflows"],
-    liveLink: "https://riffatchangaazi-hue.github.io/portfolio/Lash_extension.html",
+    liveLink: "https://riffatchangaazi-hue.github.io/portfolio/explore-the-world",
     repoLink: ""
   },
   {
